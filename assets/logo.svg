@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="Encore">
+  <title>Encore</title>
+  <!-- Soundwave mark: five bars rising like an encore call, in Encore's own palette -->
+  <g>
+    <rect x="2" y="20" width="5" height="12" rx="2.5" fill="#FF5A3C"/>
+    <rect x="10" y="14" width="5" height="24" rx="2.5" fill="#FFB03A"/>
+    <rect x="18" y="8" width="5" height="36" rx="2.5" fill="#FF5A3C"/>
+    <rect x="26" y="14" width="5" height="24" rx="2.5" fill="#2EC4B6"/>
+    <rect x="34" y="20" width="5" height="12" rx="2.5" fill="#FFB03A"/>
+  </g>
+  <text x="50" y="33" font-family="Archivo, Arial, Helvetica, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#FF5A3C">Encore</text>
+</svg>

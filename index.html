@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Encore — fans fund an artist's next release, and a Soroban contract splits the streaming royalties automatically between the artist, the producers, and the fans who backed it.">
+<link rel="icon" href="data:,">
+<title>Encore — Music Royalties, Split On-Chain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="sitehead"><div class="wrap head-inner">
+<a class="brand" href="#top" aria-label="Encore — home"><img src="assets/logo.svg" alt="Encore"></a>
+<nav class="navlinks" aria-label="Main navigation">
+<a href="#how">How it works</a>
+<a href="#calculator">Royalty calculator</a>
+<a href="#fund">Fund a release</a>
+<a href="#faq">FAQ</a>
+</nav>
+<a class="btn btn-small head-cta" href="#fund">Back a release</a>
+</div></header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero"><div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="eyebrow"><span class="eyebrow-dot"></span>Music royalties, split on-chain · Stellar</p>
+<h1>When the song earns, <em>everyone</em> who made it earns.</h1>
+<p class="lede">Fans fund an artist&rsquo;s next release. When the streaming money comes in, a Soroban contract splits it automatically — artist, producers, and the fans who backed it — and everyone can see every payment. No middleman holding the money, no royalty statement you have to take on trust.</p>
+<div class="hero-actions">
+<a class="btn" href="#calculator">Try the royalty calculator</a>
+<a class="hlink" href="#fund">See releases to back &rsaquo;</a>
+</div>
+<p class="hero-note">Demo figures on this page are illustrative. Real splits are enforced by the contract, and payouts settle in USDC on Stellar.</p>
+</div>
+
+<div class="hero-card" aria-label="Example royalty split">
+<div class="hero-card-head">
+<div>
+<p class="hero-card-kicker">Example split · one month</p>
+<p class="hero-card-title">&ldquo;Midnight Static&rdquo; — NOVA REY</p>
+</div>
+<span class="badge">250,000 streams</span>
+</div>
+<div class="hero-split">
+<div class="split-row"><span class="split-label"><span class="swatch sw-artist"></span>Artist · NOVA REY</span><span class="split-pct">55%</span><strong class="split-amt">$550.00</strong></div>
+<div class="split-row"><span class="split-label"><span class="swatch sw-producers"></span>Producers</span><span class="split-pct">20%</span><strong class="split-amt">$200.00</strong></div>
+<div class="split-row"><span class="split-label"><span class="swatch sw-backers"></span>Backers · 312 fans</span><span class="split-pct">25%</span><strong class="split-amt">$250.00</strong></div>
+</div>
+<div class="splitbar" aria-hidden="true"><span class="seg-artist" style="width:55%"></span><span class="seg-producers" style="width:20%"></span><span class="seg-backers" style="width:25%"></span></div>
+<div class="hero-card-foot">
+<span>Total revenue <strong>$1,000.00</strong> USDC</span>
+<span>Paid out by contract · on Stellar</span>
+</div>
+<p class="hero-card-fine">Illustrative example at $0.004 per stream. Real per-stream rates vary by platform.</p>
+</div>
+</div></section>
+
+<!-- ============ STAT STRIP ============ -->
+<section class="strip"><div class="wrap strip-inner">
+<div class="strip-item">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+<div><strong>Fans fund the release</strong>Backers put up USDC before a track is recorded — the artist gets to make it.</div>
+</div>
+<div class="strip-item">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 10.6l4.2 2.5-.8 1.3L11 13.5V7h2z"/></svg>
+<div><strong>Streams pay out in days</strong>Royalties land in the contract and split as they arrive — no quarterly statements.</div>
+</div>
+<div class="strip-item">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1.5 16.5l-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4z"/></svg>
+<div><strong>The split can&rsquo;t be rewritten</strong>Percentages are locked in the contract at funding. Everyone sees the same numbers.</div>
+</div>
+</div></section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="section" id="calculator"><div class="wrap">
+<div class="section-head">
+<p class="kicker">Royalty calculator</p>
+<h2>What would this release actually pay?</h2>
+<p class="sub">Put in the streams, the per-stream rate, and how the split is shared. The calculator works it out live — change anything and the payouts update.</p>
+</div>
+
+<div class="calc-grid">
+<div class="card calc-form">
+<h3>Your release</h3>
+<label for="streams">Monthly streams</label>
+<input id="streams" type="number" min="0" step="1000" value="250000">
+<p class="field-hint">How many times the release is streamed in a month, across platforms.</p>
+
+<label for="rate">Per-stream rate (US$)</label>
+<input id="rate" type="number" min="0" step="0.0001" value="0.004">
+<p class="field-hint">Illustrative default of $0.004. Real per-stream rates vary by platform, country, and subscription type.</p>
+
+<h3 class="calc-subhead">The split — must total 100%</h3>
+<div class="split-inputs">
+<div>
+<label for="splitArtist">Artist</label>
+<div class="pct-input"><input id="splitArtist" type="number" min="0" max="100" step="1" value="55"><span>%</span></div>
+</div>
+<div>
+<label for="splitProducers">Producers</label>
+<div class="pct-input"><input id="splitProducers" type="number" min="0" max="100" step="1" value="20"><span>%</span></div>
+</div>
+<div>
+<label for="splitBackers">Backers</label>
+<div class="pct-input"><input id="splitBackers" type="number" min="0" max="100" step="1" value="25"><span>%</span></div>
+</div>
+</div>
+
+<div class="total-row is-ok" id="splitTotalRow">
+<span>Total split: <strong id="splitTotal">100%</strong></span>
+<span class="total-state" id="splitTotalState">Splits total 100% — payouts live</span>
+</div>
+<div class="errbox" id="calcErr" hidden></div>
+<p class="fineprint">Figures are illustrative. The real split is whatever the funding contract locks in, and it is enforced on-chain — not by a spreadsheet.</p>
+</div>
+
+<div class="card calc-results" id="calcResults">
+<p class="results-kicker">Estimated monthly revenue</p>
+<p class="results-total" id="totalRevenue">$1,000.00</p>
+<p class="results-sub">USDC · at <span id="rateEcho">250,000</span> streams × $<span id="rateEchoVal">0.0040</span> per stream</p>
+
+<div class="splitbar big" id="calcSplitBar" aria-hidden="true"><span class="seg-artist" id="barArtist" style="width:55%"></span><span class="seg-producers" id="barProducers" style="width:20%"></span><span class="seg-backers" id="barBackers" style="width:25%"></span></div>
+
+<table class="payout-table">
+<thead><tr><th>Who</th><th>Share</th><th>Monthly payout</th></tr></thead>
+<tbody>
+<tr><td><span class="swatch sw-artist"></span>Artist</td><td id="pctArtist">55%</td><td id="payArtist">$550.00</td></tr>
+<tr><td><span class="swatch sw-producers"></span>Producers</td><td id="pctProducers">20%</td><td id="payProducers">$200.00</td></tr>
+<tr><td><span class="swatch sw-backers"></span>Backers</td><td id="pctBackers">25%</td><td id="payBackers">$250.00</td></tr>
+</tbody>
+</table>
+<p class="fineprint">Backers share their slice in proportion to how much each fan put in. A fan who funded 10% of the release gets 10% of the backers&rsquo; share.</p>
+</div>
+</div>
+</div></section>
+
+<!-- ============ FUND A RELEASE ============ -->
+<section class="section section-tint" id="fund"><div class="wrap">
+<div class="section-head">
+<p class="kicker">Fund a release</p>
+<h2>Back a song before it exists</h2>
+<p class="sub">Three demo releases, each with a funding goal. Pick one, add a backing amount, and watch the goal move. These are demos — no real funds move and no wallet is connected.</p>
+</div>
+
+<div class="fund-grid" id="fundGrid"><!-- release cards rendered by js/main.js --></div>
+<p class="fund-note">Demo releases and demo amounts. In the live product, backing a release sends USDC to the funding contract, and your share of future royalties is recorded on-chain against your Stellar address.</p>
+</div></section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section" id="how"><div class="wrap">
+<div class="section-head">
+<p class="kicker">How it works</p>
+<h2>From a song idea to a payout</h2>
+<p class="sub">Four steps, and the money never sits in anyone&rsquo;s pocket along the way.</p>
+</div>
+<div class="howgrid">
+<div class="howcard">
+<div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.9-9.7-9.2C.7 8.6 2.6 5 6 5c2 0 3.4 1.1 4.2 2.4l1.8 2.6 1.8-2.6C14.6 6.1 16 5 18 5c3.4 0 5.3 3.6 3.7 6.8C19.5 16.1 12 21 12 21z"/></svg></div>
+<span class="how-num">Step 1</span><h3>Fans fund it</h3><p>An artist posts a release with a funding goal and a split — say 55% artist, 20% producers, 25% backers. Fans back it in USDC.</p>
+</div>
+<div class="howcard">
+<div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></div>
+<span class="how-num">Step 2</span><h3>The release drops</h3><p>Once the goal is met, the artist records and releases the track. If the goal isn&rsquo;t met, backers get their USDC back.</p>
+</div>
+<div class="howcard">
+<div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l4-6 4 3 4-7 4 5 2-3"/><path d="M3 21h18"/></svg></div>
+<span class="how-num">Step 3</span><h3>Streams roll in</h3><p>Plays are counted from streaming platforms and the royalty revenue is reported to the contract. The split is already locked in.</p>
+</div>
+<div class="howcard">
+<div class="how-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 1.8 2.6 5 3.2 5 1.5 5 3.3-2.2 3-5 3-5-1.1-5-3"/></svg></div>
+<span class="how-num">Step 4</span><h3>The contract splits it</h3><p>Revenue in USDC is divided by the agreed percentages and paid straight to each party&rsquo;s Stellar address. Every payout is on the public ledger.</p>
+</div>
+</div>
+</div></section>
+
+<!-- ============ MECHANISM / CONTRACTS ============ -->
+<section class="section section-tint" id="contracts"><div class="wrap">
+<div class="section-head">
+<p class="kicker">Under the hood</p>
+<h2>The split is a pattern, not a promise</h2>
+<p class="sub">Revenue arrives in USDC, the contract divides it by the locked-in percentages, and each party is paid to their own Stellar address. Nothing in between can skim or delay it.</p>
+</div>
+
+<div class="mech-grid">
+<div class="mech-card"><span class="mech-num">01 · IN</span><h3>Revenue arrives</h3><p>Streaming royalties are collected and reported to the funding contract in USDC — the Stellar Asset Contract for USDC, a real, deployed contract.</p><p class="mono-line">asset: USDC · Stellar Asset Contract</p></div>
+<div class="mech-card"><span class="mech-num">02 · SPLIT</span><h3>The contract divides it</h3><p>The royalty-split contract holds the agreed percentages from funding day. When revenue lands, it computes each party&rsquo;s share — artist, producers, backers — exactly as agreed.</p><p class="mono-line">split: fixed at funding · cannot be rewritten</p></div>
+<div class="mech-card"><span class="mech-num">03 · OUT</span><h3>Everyone is paid</h3><p>Each party&rsquo;s share is sent in USDC to their Stellar address. Backers split their slice in proportion to what each fan put in. Every payment is a public ledger entry.</p><p class="mono-line">payout: USDC · to each party&rsquo;s address</p></div>
+</div>
+
+<div class="card assets-card">
+<h3>The real contracts payouts settle in</h3>
+<p class="sub">Payouts settle in USDC and XLM through their Stellar Asset Contracts — real deployed contracts on Stellar. Open any of them on Stellar Expert to inspect it.</p>
+<div class="asset-table-wrap">
+<table class="asset-table">
+<thead><tr><th>Asset</th><th>Network</th><th>Contract address</th></tr></thead>
+<tbody>
+<tr><td><strong>XLM</strong><span class="asset-sub">Stellar Asset Contract</span></td><td><span class="net-badge net-test">Testnet</span></td><td><a class="mono" target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC">CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC</a></td></tr>
+<tr><td><strong>XLM</strong><span class="asset-sub">Stellar Asset Contract</span></td><td><span class="net-badge net-main">Mainnet</span></td><td><a class="mono" target="_blank" rel="noopener" href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA">CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA</a></td></tr>
+<tr><td><strong>USDC</strong><span class="asset-sub">Stellar Asset Contract</span></td><td><span class="net-badge net-test">Testnet</span></td><td><a class="mono" target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA">CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA</a></td></tr>
+<tr><td><strong>USDC</strong><span class="asset-sub">Stellar Asset Contract</span></td><td><span class="net-badge net-main">Mainnet</span></td><td><a class="mono" target="_blank" rel="noopener" href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75">CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="fineprint">The royalty-split contract itself does not exist yet, so it is presented here as the mechanism above — with no address. No contract address on this page is invented: the four above are the verified Stellar Asset Contracts for XLM and USDC.</p>
+</div>
+</div></section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq"><div class="wrap narrow">
+<div class="section-head">
+<p class="kicker">FAQ</p>
+<h2>Questions, answered straight</h2>
+</div>
+<div class="faq-list">
+<details>
+<summary>How do fans get paid?</summary>
+<p>When streaming revenue lands in the contract, it is split by the locked-in percentages and paid in USDC to each backer&rsquo;s Stellar address, in proportion to how much they funded. You don&rsquo;t have to claim anything or wait for a quarterly statement — the payment is a transaction on the public ledger, so you can look it up.</p>
+</details>
+<details>
+<summary>What happens if a release flops?</summary>
+<p>Backers share the risk honestly: if a release earns little, the backers&rsquo; slice of little is little. The split percentages never change, so a flop pays out proportionally — nobody&rsquo;s share quietly grows at someone else&rsquo;s expense. And if a release never reaches its funding goal, backers get their USDC back in full.</p>
+</details>
+<details>
+<summary>Can the split change after funding?</summary>
+<p>No. The percentages are written into the contract when funding closes. The artist can&rsquo;t raise their own share later, and neither can the producers or the backers. A new release means a new funding round with a new split, agreed up front.</p>
+</details>
+<details>
+<summary>How are streams counted?</summary>
+<p>Streams are reported from the streaming platforms, and the royalty revenue that corresponds to them is sent to the contract. The per-stream rate varies by platform, country, and whether the listener is on a free or paid plan — that&rsquo;s why the calculator&rsquo;s rate is editable and labelled illustrative. The contract splits the money that actually arrives; it doesn&rsquo;t invent a rate.</p>
+</details>
+<details>
+<summary>Do I need a crypto wallet to back a release?</summary>
+<p>Yes — you&rsquo;ll need a Stellar wallet and some USDC to back a release, because your backing and your future payouts are tied to your Stellar address. The demo funding cards on this page don&rsquo;t need one: they run entirely in your browser and move no real funds.</p>
+</details>
+<details>
+<summary>When do payouts happen?</summary>
+<p>As revenue arrives. There is no quarterly payout cycle and no one holding the money in the meantime: when USDC lands in the contract, the split runs and the payments go out. How often that is depends on how often the platforms report and settle — the contract itself pays out on arrival.</p>
+</details>
+</div>
+</div></section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="cta-band"><div class="wrap cta-inner">
+<h2>Your favourite artist&rsquo;s next song could pay you back.</h2>
+<p>Back a release, own a slice of its royalties, and watch the split happen in the open.</p>
+<a class="btn btn-light" href="#fund">Back a release</a>
+</div></section>
+
+</main>
+
+<footer><div class="wrap foot-inner">
+<div class="foot-brand">
+<img src="assets/logo.svg" alt="Encore">
+<p>Built by Encore.</p>
+<p class="foot-sub">Encore is part of the Stellar Soroban set — ten sites exploring what Soroban contracts make possible on Stellar, from payments to wills to music royalties.</p>
+</div>
+<nav class="foot-nav" aria-label="Footer navigation">
+<a href="#how">How it works</a>
+<a href="#calculator">Royalty calculator</a>
+<a href="#fund">Fund a release</a>
+<a href="#contracts">Contracts</a>
+<a href="#faq">FAQ</a>
+</nav>
+<p class="foot-fine">Demo figures on this page are illustrative. The only contract addresses shown are the verified XLM and USDC Stellar Asset Contracts; the royalty-split contract is presented as a mechanism, with no address. Sources: <a href="https://developers.stellar.org" target="_blank" rel="noopener">developers.stellar.org</a> · <a href="https://stellar.expert" target="_blank" rel="noopener">stellar.expert</a>. Nothing on this page moves real funds or connects a wallet.</p>
+</div></footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
