@@ -49,6 +49,23 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 in your browser.
 
+## Contracts (Rust)
+
+The repo includes the Soroban contract source for the royalty splitter, in `contracts/` (crate `encore-royalty-splitter`, soroban-sdk 30.0.0). The contract records an admin and a payout token at `init`; the admin sets the split with `set_splits` (artist + producer + backer shares in basis points, totalling exactly 10,000); anyone can pay revenue in with `fund_release` (a real token transfer into the contract); and the admin calls `distribute` to split the pot by the stored shares and transfer each party's payout in the token — integer-division dust stays in the contract.
+
+Run the tests:
+
+```bash
+cd contracts
+cargo test
+```
+
+The contract is included as source only and is NOT yet deployed — there is no contract address in this repo.
+
+## Environment
+
+Copy `.env.example` to `.env` and fill in the values (the contract ID goes in after a deploy). `.env` is gitignored and never committed.
+
 ## Part of the Stellar Soroban set
 
 - Soroban Playground
