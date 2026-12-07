@@ -29,7 +29,7 @@ This site is a multi-file static site — no build step, no server.
 1. On GitHub, open this repo → **Settings** → **Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Choose branch **main** and folder **/ (root)**, then **Save**.
-4. After a minute or two, the site is live at `https://silver257-web.github.io/stellar-music-royalties/`.
+4. After a minute or two, the site is live at `https://silver257-web.github.io/encore/`.
 
 ### Vercel (free)
 
@@ -42,8 +42,8 @@ Drag the repo folder onto [app.netlify.com/drop](https://app.netlify.com/drop), 
 ## Run it locally
 
 ```bash
-git clone https://github.com/silver257-web/stellar-music-royalties.git
-cd stellar-music-royalties
+git clone https://github.com/silver257-web/encore.git
+cd encore
 python3 -m http.server 8000
 ```
 
