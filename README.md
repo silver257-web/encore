@@ -6,10 +6,6 @@ Fans fund an artist's next release — and when the streaming money comes in, a 
 
 Encore is a home for on-chain music royalties on Stellar. The idea is simple: fans put money into a release up front, streams earn royalties, and a contract divides the revenue in USDC by the agreed percentages. The site makes that concrete with two tools — a royalty-split calculator where you set the streams, the per-stream rate and each party's percentage and watch the payouts work out, and a demo funding view with three artist releases where you can back a release and see its goal move. The contract that does the splitting is the `encore-royalty-splitter`: the admin sets the split (artist, producer and backer shares in basis points, totalling exactly 10,000), anyone can pay revenue in with `fund_release`, and the admin calls `distribute` to pay each party its share. The contract is in this repo as source code; it has not been deployed, so there is no contract address yet.
 
-<img src="frontend/assets/logo.svg" alt="Encore logo" width="200">
-
-Built by Encore.
-
 ## What it does
 
 - Royalty-split calculator: monthly streams and an editable per-stream rate, plus editable artist / producers / backers percentages with a live running total — splits must total exactly 100% or the payouts are blocked with a clear message. Outputs total monthly revenue and each party's payout in USDC, as amounts and a visual split bar
@@ -75,3 +71,5 @@ Copy `.env.example` to `.env` and fill in the values (the contract ID goes in af
 - Raincover
 - Encore (this repo)
 - Mutual
+
+Built by Encore.
